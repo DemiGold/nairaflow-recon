@@ -1,0 +1,28 @@
+# EXAMPLE of a messier bank export layout, used by tests and as a template:
+#   - a preamble (bank name, account, period) above the header
+#   - one signed amount column plus a separate DR/CR indicator column
+#   - day-first dates (dd/mm/yyyy), confirmed by the merchant -> date_order = "DMY"
+#   - no bank/account columns: supplied as constants (account is masked on ingestion)
+[profile]
+name = "bank_signed_dmy_example"
+source_type = "bank"
+description = "Example: signed amount + DR/CR column, day-first dates, preamble"
+
+[timestamps]
+date_order = "DMY"
+default_timezone = "Africa/Lagos"
+
+[amounts]
+mode = "signed"
+
+[columns]
+bank_ref = ["tran id", "transaction id", "reference"]
+value_date = ["value date", "val date"]
+narration = ["narration", "description"]
+amount_ngn = ["amount", "transaction amount"]
+dr_cr = ["dr cr", "type", "drcr"]
+balance_ngn = ["balance", "running balance"]
+
+[constants]
+bank_name = "EXAMPLE DEMO BANK"
+account_identifier = "0000001234"

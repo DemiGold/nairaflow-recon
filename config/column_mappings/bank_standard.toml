@@ -1,0 +1,22 @@
+# Canonical NairaFlow bank statement layout: separate credit and debit columns.
+[profile]
+name = "bank_standard"
+source_type = "bank"
+description = "Bank statement with separate credit/debit columns and bank/account columns"
+
+[timestamps]
+date_order = "auto"
+default_timezone = "Africa/Lagos"
+
+[amounts]
+mode = "separate"                    # separate: credit + debit columns | signed: one amount column
+
+[columns]
+bank_ref = ["bank_ref", "reference", "ref", "transaction reference", "tran ref"]
+value_date = ["value_date", "value date", "val date", "value dt"]
+narration = ["narration", "description", "details", "remarks", "transaction details"]
+credit_amount_ngn = ["credit_amount_ngn", "credit", "credits", "money in", "deposit", "cr"]
+debit_amount_ngn = ["debit_amount_ngn", "debit", "debits", "money out", "withdrawal", "dr"]
+balance_ngn = ["balance_ngn", "balance", "running balance", "closing balance"]
+bank_name = ["bank_name", "bank"]
+account_identifier = ["account_identifier", "account", "account number", "account no"]

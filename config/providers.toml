@@ -1,0 +1,83 @@
+# =============================================================================
+# NairaFlow Recon — payment provider configuration (SAMPLE MERCHANT)
+# =============================================================================
+# These three providers are FICTIONAL and exist only for the sample dataset.
+# The fees below are the sample merchant's *contracted* terms. They are NOT
+# real-world fees and NOT universal: every real merchant must enter their own
+# terms. Money and rates are strings because TOML numbers are binary floats.
+#
+# status_map: provider-native label (exactly as exported) -> internal status.
+# Internal statuses: APPROVED, PENDING, FAILED, REVERSED, SETTLED.
+#
+# default_timezone: applied ONLY when a timestamp in the provider's export has
+# no explicit UTC offset. Explicit offsets in the file always win.
+#
+# overdue_after_business_days: an APPROVED transaction with no settlement after
+# this many business days (beyond the expected lag) becomes an "Unsettled POS"
+# finding. It is a merchant-configurable rule, not an industry constant.
+# =============================================================================
+
+[providers.LAGOONPAY]
+display_name = "LagoonPay (fictional)"
+default_timezone = "Africa/Lagos"
+settlement_mode = "per_transaction"
+settlement_lag_business_days = 0
+overdue_after_business_days = 3
+settlement_account = "ACC_A"
+narration_keywords = ["LAGOONPAY"]
+
+[providers.LAGOONPAY.fee]
+rate_percent = "0.50"
+min_fee_ngn = "0.00"
+cap_ngn = "100.00"
+
+[providers.LAGOONPAY.status_map]
+APPROVED = "APPROVED"
+SETTLED = "SETTLED"
+DECLINED = "FAILED"
+REVERSED = "REVERSED"
+PENDING = "PENDING"
+
+
+[providers.SAVANNAPOS]
+display_name = "SavannaPOS (fictional)"
+default_timezone = "Africa/Lagos"
+settlement_mode = "terminal_daily_batch"
+settlement_lag_business_days = 1
+overdue_after_business_days = 3
+settlement_account = "ACC_B"
+narration_keywords = ["SAVANNAPOS"]
+
+[providers.SAVANNAPOS.fee]
+rate_percent = "0.60"
+min_fee_ngn = "10.00"
+cap_ngn = "150.00"
+
+[providers.SAVANNAPOS.status_map]
+Successful = "APPROVED"
+Paid = "SETTLED"
+Failed = "FAILED"
+Reversal = "REVERSED"
+Processing = "PENDING"
+
+
+[providers.HARMATTANPAY]
+display_name = "HarmattanPay (fictional)"
+default_timezone = "UTC"            # this provider exports host time in UTC
+settlement_mode = "merchant_daily_batch"
+settlement_lag_business_days = 1
+overdue_after_business_days = 3
+settlement_account = "ACC_B"
+narration_keywords = ["HARMATTANPAY"]
+
+[providers.HARMATTANPAY.fee]
+rate_percent = "0.45"
+min_fee_ngn = "20.00"
+cap_ngn = "200.00"
+
+[providers.HARMATTANPAY.status_map]
+approved = "APPROVED"
+settled = "SETTLED"
+failed = "FAILED"
+reversed = "REVERSED"
+pending = "PENDING"

@@ -1,0 +1,65 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.claude/settings.local.json
+*.pem
+*.key
+*.p12
+credentials*.json
+service-account*.json
+secrets*.toml
+
+# Project planning and AI instructions
+CLAUDE.md
+docs/
+
+# Financial data: never commit uploads, generated datasets or databases
+data/raw/*
+data/processed/*
+data/generated/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/generated/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+*.xlsx
+*.csv
+!tests/fixtures/**/*.csv
+!tests/fixtures/**/*.xlsx
+
+# Reports and temporary files
+reports/
+tmp/
+*.log
+*.tmp
+*.bak
+*.swp
+~$*
+.ipynb_checkpoints/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keep README out of GitHub
+README.md

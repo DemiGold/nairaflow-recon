@@ -1,0 +1,32 @@
+# =============================================================================
+# NairaFlow Recon — general business rules
+# =============================================================================
+# Values marked PROVISIONAL are starting points that will be calibrated and
+# documented in the phase that first uses them. They are not industry facts.
+# =============================================================================
+
+[general]
+currency = "NGN"
+business_timezone = "Africa/Lagos"      # WAT, UTC+01:00, no daylight saving
+
+[calendar]
+weekend_days = ["Saturday", "Sunday"]
+# Public holidays affect settlement business days. This list is INCOMPLETE by
+# design: movable holidays must be maintained by the operator each year.
+public_holidays = ["2026-10-01"]
+
+[payment_methods]
+# Methods whose value is expected to reach a bank account electronically.
+bank_settled = ["POS", "Transfer"]
+# Methods that must never be treated as expected bank credits.
+not_bank_settled = ["Cash"]
+# Raw labels found in sales exports -> canonical method (case-insensitive).
+aliases = { "pos" = "POS", "card" = "POS", "transfer" = "Transfer", "trf" = "Transfer", "bank transfer" = "Transfer", "cash" = "Cash" }
+
+[ingestion]
+max_upload_megabytes = 25
+allowed_extensions = [".csv", ".xlsx"]
+
+[matching]  # PROVISIONAL — calibrated in Phase 4
+transfer_value_date_window_days = 1
+pos_time_window_seconds = 600

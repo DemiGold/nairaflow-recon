@@ -1,0 +1,6 @@
+# Tool configuration only. Dependencies are pinned in requirements.txt.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = ["slow: tests that regenerate the full sample dataset"]

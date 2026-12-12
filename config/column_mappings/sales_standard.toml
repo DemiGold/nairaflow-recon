@@ -1,0 +1,22 @@
+# Canonical NairaFlow sales layout (as produced by data/sample_generator.py)
+# plus common alternative header names. Matching is exact after header
+# normalisation (lower-case, punctuation/currency words removed); no fuzzy guessing.
+[profile]
+name = "sales_standard"
+source_type = "sales"
+description = "Internal sales export: one row per sale"
+
+[timestamps]
+date_order = "auto"                  # auto | DMY | MDY  (auto asks when ambiguous)
+default_timezone = "Africa/Lagos"    # applied only to timestamps without an offset
+
+[columns]
+sale_id = ["sale_id", "sale id", "receipt no", "receipt number", "invoice no", "transaction no"]
+transaction_timestamp = ["transaction_timestamp", "timestamp", "date time", "datetime", "sale time", "transaction date"]
+branch_name = ["branch_name", "branch", "outlet", "store"]
+cashier_id = ["cashier_id", "cashier", "staff id", "operator"]
+payment_method = ["payment_method", "payment method", "payment type", "tender", "mode of payment"]
+expected_amount_ngn = ["expected_amount_ngn", "amount", "total", "sale amount", "amount paid"]
+reference_note = ["reference_note", "note", "remarks", "comment"]
+payment_reference = ["payment_reference", "payment ref", "reference", "rrn", "session id"]
+terminal_id = ["terminal_id", "terminal", "tid", "pos terminal"]

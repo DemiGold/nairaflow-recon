@@ -1,0 +1,21 @@
+# Canonical NairaFlow POS report layout, multi-provider (provider column present).
+[profile]
+name = "pos_standard"
+source_type = "pos"
+description = "POS transaction/settlement report with a provider column"
+
+[timestamps]
+date_order = "auto"
+default_timezone = "provider"        # naive times use each provider's default_timezone (config/providers.toml)
+
+[columns]
+transaction_id = ["transaction_id", "transaction id", "txn id", "trans id"]
+terminal_id = ["terminal_id", "terminal id", "tid", "terminal"]
+rrn = ["rrn", "retrieval reference number", "retrieval ref", "ref no"]
+transaction_time = ["transaction_time", "transaction time", "txn time", "transaction date", "date"]
+settlement_time = ["settlement_time", "settlement time", "settlement date", "settled at"]
+gross_amount_ngn = ["gross_amount_ngn", "gross amount", "amount", "transaction amount"]
+fee_deducted_ngn = ["fee_deducted_ngn", "fee", "charge", "msc", "fee deducted"]
+net_settled_ngn = ["net_settled_ngn", "net amount", "settled amount", "net settled", "amount settled"]
+status = ["status", "transaction status", "response"]
+payment_provider = ["payment_provider", "provider", "processor", "acquirer"]
